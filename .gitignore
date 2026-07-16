@@ -1,0 +1,25 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+.env
+
+# Media (user uploads via admin)
+media/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Editor
+.vscode/
+.DS_Store
+
+# AI coding assistants
+.qodo/
+.claude/
+.cursor/
+.windsurf/
+.aider*
