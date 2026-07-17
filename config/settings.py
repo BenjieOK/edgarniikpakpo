@@ -33,7 +33,9 @@ SECRET_KEY = os.environ.get(
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get("DEBUG", "true").lower() == "true"
+# Defaults to False so a deploy that forgets to set DEBUG never accidentally
+# leaks stack traces; local dev sets DEBUG=true via .env (see .env.example).
+DEBUG = os.environ.get("DEBUG", "false").lower() == "true"
 
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()]
 # Render sets this automatically for every web service, so the app is
