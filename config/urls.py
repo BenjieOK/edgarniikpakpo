@@ -1,9 +1,9 @@
 """URL configuration for the NiiKpakpo project."""
 
 from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path, re_path
+from django.views.static import serve as serve_static
 
 from .views import react_app
 
@@ -16,8 +16,13 @@ urlpatterns = [
     path("api/contact/", include("contact.urls")),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# django.conf.urls.static.static() is a no-op whenever DEBUG=False, so it
+# can't be used here — this app serves admin-uploaded media (hero slides,
+# project screenshots, blog covers) straight off local disk in production
+# too, since there's no S3/CDN in front of it.
+urlpatterns += [
+    re_path(r"^media/(?P<path>.*)$", serve_static, {"document_root": settings.MEDIA_ROOT}),
+]
 
 # Catch-all: let React Router handle every other path client-side.
 # Must stay last, and must not shadow /admin, /api or /media (handled above).
