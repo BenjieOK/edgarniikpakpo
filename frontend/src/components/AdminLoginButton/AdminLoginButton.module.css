@@ -1,0 +1,41 @@
+.button {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 210;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-md);
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.button:hover {
+  background: var(--color-accent);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.button .material-symbols-rounded {
+  font-size: 20px;
+}
+
+@media (max-width: 768px) {
+  .button {
+    right: 1rem;
+    /* Clears the home hero's CTA button, which sits directly above the
+       bottom nav with no gap to spare on narrow viewports. */
+    bottom: calc(var(--bottom-nav-height) + 5.5rem);
+    width: 40px;
+    height: 40px;
+  }
+
+  .button .material-symbols-rounded {
+    font-size: 18px;
+  }
+}

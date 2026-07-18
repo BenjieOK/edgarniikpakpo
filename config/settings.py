@@ -27,10 +27,9 @@ load_dotenv(BASE_DIR / ".env")
 
 # SECURITY WARNING: keep the secret key used in production secret!
 # Set a real SECRET_KEY env var in production — this fallback is fine for
-# local development only.
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY", "django-insecure-7hjeo9d%iml+f_%1&%js9s_ygovo2zmpjv07sm_8_n9y0uk#f+"
-)
+# local development only. `or` (not a dict default) so an empty SECRET_KEY=
+# line in .env falls back too, not just a fully-missing variable.
+SECRET_KEY = os.environ.get("SECRET_KEY") or "django-insecure-7hjeo9d%iml+f_%1&%js9s_ygovo2zmpjv07sm_8_n9y0uk#f+"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # Defaults to False so a deploy that forgets to set DEBUG never accidentally
@@ -73,6 +72,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "accounts",
     "home",
     "about",
     "portfolio",

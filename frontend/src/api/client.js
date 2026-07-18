@@ -1,5 +1,10 @@
 const API_BASE = '/api'
 
+function getCsrfToken() {
+  const match = document.cookie.match(/(?:^|; )csrftoken=([^;]*)/)
+  return match ? decodeURIComponent(match[1]) : null
+}
+
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
@@ -33,4 +38,11 @@ export const api = {
   getPost: (slug) => request(`/blog/${slug}/`),
   sendContactMessage: (payload) =>
     request('/contact/', { method: 'POST', body: JSON.stringify(payload) }),
+  primeCsrf: () => request('/auth/csrf/'),
+  login: (username, password) =>
+    request('/auth/login/', {
+      method: 'POST',
+      headers: { 'X-CSRFToken': getCsrfToken() },
+      body: JSON.stringify({ username, password }),
+    }),
 }

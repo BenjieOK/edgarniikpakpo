@@ -49,7 +49,9 @@ export default function Contact() {
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.row}>
                 <label>
-                  First Name <span className={styles.required}>*</span>
+                  <span>
+                    First Name <p className={styles.required}>*</p> 
+                  </span>
                   <input
                     type="text"
                     name="first_name"
@@ -59,7 +61,9 @@ export default function Contact() {
                   />
                 </label>
                 <label>
-                  Last Name <span className={styles.required}>*</span>
+                  <span>
+                     Last Name <p className={styles.required}>*</p>
+                  </span>
                   <input
                     type="text"
                     name="last_name"
@@ -71,7 +75,9 @@ export default function Contact() {
               </div>
               <div className={styles.row}>
                 <label>
-                  Email <span className={styles.required}>*</span>
+                  <span>
+                     Email <p className={styles.required}>*</p>
+                  </span>
                   <input
                     type="email"
                     name="email"
@@ -81,12 +87,14 @@ export default function Contact() {
                   />
                 </label>
                 <label>
-                  Phone Number <span className={styles.optional}>(optional)</span>
+                  Phone Number <p className={styles.optional}>(optional)</p>
                   <input type="tel" name="phone" value={form.phone} onChange={handleChange} />
                 </label>
               </div>
               <label>
-                Message <span className={styles.required}>*</span>
+                <span>
+                  Message <p className={styles.required}>*</p>
+                </span>
                 <textarea
                   name="message"
                   rows={6}

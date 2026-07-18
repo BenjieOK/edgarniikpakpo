@@ -9,6 +9,7 @@ from .views import react_app
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/auth/", include("accounts.urls")),
     path("api/", include("home.urls")),
     path("api/about/", include("about.urls")),
     path("api/portfolio/", include("portfolio.urls")),

@@ -1,0 +1,45 @@
+# Render Blueprint — codifies the build/start commands and env vars that
+# otherwise only live in the dashboard (that drift is what caused the
+# ALLOWED_HOSTS and "no open ports detected" deploy failures earlier).
+#
+# For a service that already exists (created by hand in the dashboard, as
+# this one was), Render doesn't apply this automatically — open the
+# service's Settings and look for the "render.yaml" / Blueprint section to
+# link it, or just copy buildCommand/startCommand below into the existing
+# Build Command / Start Command fields directly. Either way, this file is
+# now the source of truth for what those fields should be.
+services:
+  - type: web
+    name: edgarniikpakpo
+    runtime: python
+    plan: free
+    branch: master
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash &&
+      export NVM_DIR="$HOME/.nvm" &&
+      . "$NVM_DIR/nvm.sh" &&
+      nvm install 20 &&
+      cd frontend && npm install && npm run build && cd .. &&
+      python manage.py collectstatic --noinput
+    startCommand: >-
+      python manage.py migrate --noinput &&
+      gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.6
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "false"
+      # Already set by hand in the dashboard on the existing service;
+      # sync: false means Blueprint sync won't touch or overwrite them.
+      - key: DATABASE_URL
+        sync: false
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: CONTACT_RECIPIENT_EMAIL
+        sync: false
